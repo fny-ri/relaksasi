@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ketenangan Hati - Relaksasi & Kepercayaan</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(
+          135deg,
+          #1a5f7a 0%,
+          #2d8f9e 50%,
+          #1a5f7a 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        color: #333;
+      }
+
+      .container {
+        background: white;
+        border-radius: 30px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+        max-width: 900px;
+        width: 100%;
+        padding: 50px;
+        animation: slideInUp 0.7s ease-out;
+      }
+
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 50px;
+        border-bottom: 4px solid #2d8f9e;
+        padding-bottom: 30px;
+      }
+
+      h1 {
+        color: #1a5f7a;
+        font-size: 3em;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+      }
+
+      .subtitle {
+        color: #2d8f9e;
+        font-size: 1.2em;
+        font-style: italic;
+        margin-bottom: 10px;
+      }
+
+      .tagline {
+        color: #666;
+        font-size: 1em;
+        font-weight: 500;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .tab-btn {
+        flex: 1;
+        min-width: 140px;
+        padding: 14px 25px;
+        border: 3px solid #ddd;
+        background: white;
+        color: #666;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 1em;
+        font-weight: 700;
+        transition: all 0.4s ease;
+      }
+
+      .tab-btn:hover {
+        border-color: #2d8f9e;
+        color: #2d8f9e;
+        transform: translateY(-2px);
+      }
+
+      .tab-btn.active {
+        background: linear-gradient(135deg, #1a5f7a 0%, #2d8f9e 100%);
+        color: white;
+        border-color: #1a5f7a;
+      }
+
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.6s ease-out;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      h2 {
+        color: #1a5f7a;
+        margin-bottom: 30px;
+        text-align: center;
+        font-size: 2em;
+      }
+
+      /* Tab 1: Bernapas Tenang */
+      .breathing-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .circle {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #a8dadc 0%, #457b9d 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3em;
+        animation: breathe 8s infinite;
+        box-shadow: 0 20px 50px rgba(42, 142, 166, 0.3);
+      }
+
+      @keyframes breathe {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 20px 50px rgba(42, 142, 166, 0.3);
+        }
+        50% {
+          transform: scale(1.2);
+          box-shadow: 0 30px 70px rgba(42, 142, 166, 0.5);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 20px 50px rgba(42, 142, 166, 0.3);
+        }
+      }
+
+      .breathing-text {
+        font-size: 1.3em;
+        color: #1a5f7a;
+        text-align: center;
+        font-weight: 600;
+        min-height: 30px;
+      }
+
+      .breathing-guide {
+        background: #f0f9fb;
+        padding: 25px;
+        border-radius: 15px;
+        border-left: 5px solid #2d8f9e;
+        margin-top: 30px;
+        text-align: center;
+        font-size: 1.1em;
+        color: #333;
+        line-height: 1.8;
+      }
+
+      /* Tab 2: Doa & Affirmasi */
+      .doa-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c9e4e8 100%);
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+        border-left: 5px solid #1a5f7a;
+        text-align: center;
+      }
+
+      .doa-title {
+        color: #1a5f7a;
+        font-size: 1.3em;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .doa-text {
+        color: #333;
+        font-size: 1.1em;
+        line-height: 2;
+        font-style: italic;
+      }
+
+      .ayat-card {
+        background: linear-gradient(135deg, #fff5e1 0%, #ffe5cc 100%);
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+        border-right: 5px solid #d4a574;
+        text-align: right;
+        direction: rtl;
+      }
+
+      .ayat-text {
+        color: #333;
+        font-size: 1.2em;
+        line-height: 2;
+        margin-bottom: 15px;
+        font-weight: 500;
+      }
+
+      .ayat-translation {
+        color: #666;
+        font-size: 1em;
+        text-align: left;
+        direction: ltr;
+        font-style: italic;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 2px solid rgba(212, 165, 116, 0.3);
+      }
+
+      /* Tab 3: Afirmasi Kepercayaan Diri */
+      .affirmation-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .affirmation-big {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        font-size: 1.5em;
+        font-weight: 700;
+        line-height: 1.8;
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        animation: pulse 3s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.02);
+        }
+      }
+
+      .affirmation-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .affirmation-item {
+        background: linear-gradient(135deg, #e0f7ff 0%, #d1f0ff 100%);
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 4px solid #2d8f9e;
+        color: #1a5f7a;
+        font-weight: 600;
+        font-size: 1.05em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .affirmation-item:hover {
+        transform: translateX(10px);
+        box-shadow: 0 10px 25px rgba(45, 143, 158, 0.2);
+      }
+
+      /* Tab 4: Panduan Meditasi */
+      .meditation-section {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .meditation-card {
+        background: linear-gradient(135deg, #f0f9fb 0%, #e1f5fe 100%);
+        padding: 30px;
+        border-radius: 15px;
+        border: 3px solid #2d8f9e;
+      }
+
+      .meditation-title {
+        color: #1a5f7a;
+        font-size: 1.3em;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .meditation-steps {
+        list-style: none;
+        color: #333;
+        font-size: 1.05em;
+        line-height: 1.8;
+      }
+
+      .meditation-steps li {
+        padding: 10px 0;
+        padding-left: 30px;
+        position: relative;
+      }
+
+      .meditation-steps li:before {
+        content: "✨";
+        position: absolute;
+        left: 0;
+        color: #2d8f9e;
+        font-weight: bold;
+      }
+
+      button {
+        padding: 14px 30px;
+        border: none;
+        border-radius: 12px;
+        font-size: 1em;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #1a5f7a 0%, #2d8f9e 100%);
+        color: white;
+        width: 100%;
+        padding: 16px;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(26, 95, 122, 0.4);
+      }
+
+      .btn-secondary {
+        background: #f0f0f0;
+        color: #333;
+      }
+
+      .btn-secondary:hover {
+        background: #e0e0e0;
+      }
+
+      .timer-display {
+        font-size: 2.5em;
+        color: #1a5f7a;
+        text-align: center;
+        font-weight: bold;
+        margin: 20px 0;
+        font-family: "Courier New", monospace;
+      }
+
+      .loader {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #2d8f9e;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 30px auto;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .quote-box {
+        background: linear-gradient(135deg, #fff9e6 0%, #ffe6e6 100%);
+        padding: 25px;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 1.1em;
+        color: #333;
+        font-style: italic;
+        border: 2px dashed #d4a574;
+        margin: 20px 0;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 30px;
+        }
+
+        h1 {
+          font-size: 2em;
+        }
+
+        h2 {
+          font-size: 1.5em;
+        }
+
+        .tabs {
+          flex-direction: column;
+        }
+
+        .tab-btn {
+          min-width: auto;
+        }
+
+        .circle {
+          width: 150px;
+          height: 150px;
+          font-size: 2.5em;
+        }
+
+        .affirmation-big {
+          font-size: 1.2em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🕌 Ketenangan Hati 🕌</h1>
+        <p class="subtitle">Relaksasi, Kepercayaan, dan Kekuatan Diri</p>
+        <p class="tagline">
+          Berserah kepada Allah dan yakin pada kemampuanmu sendiri
+        </p>
+      </header>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(0)">
+          🫁 Bernapas Tenang
+        </button>
+        <button class="tab-btn" onclick="switchTab(1)">📖 Doa & Ayat</button>
+        <button class="tab-btn" onclick="switchTab(2)">
+          💪 Kepercayaan Diri
+        </button>
+        <button class="tab-btn" onclick="switchTab(3)">🧘 Meditasi</button>
+      </div>
+
+      <!-- Tab 1: Bernapas Tenang -->
+      <div class="tab-content active" id="tab-0">
+        <h2>🫁 Latihan Pernapasan Terapeutik</h2>
+
+        <div class="breathing-container">
+          <div class="circle" id="breathingCircle">🤍</div>
+          <div class="breathing-text" id="breathingText">
+            Siap untuk memulai?
+          </div>
+          <button class="btn-primary" onclick="startBreathing()">
+            Mulai Bernapas Tenang
+          </button>
+        </div>
+
+        <div class="breathing-guide">
+          <p><strong>Panduan Pernapasan:</strong></p>
+          <p>💭 Tarik napas dalam-dalam selama 4 detik</p>
+          <p>⏸️ Tahan napas selama 4 detik</p>
+          <p>😌 Hembuskan napas selama 4 detik</p>
+          <p><strong>Lakukan 5 siklus untuk hasil maksimal</strong></p>
+        </div>
+
+        <div class="quote-box">
+          "Dalam setiap napas yang kamu ambil, ada berkah dari Allah. Percayalah
+          bahwa kamu akan melewatinya dengan selamat." ✨
+        </div>
+      </div>
+
+      <!-- Tab 2: Doa & Ayat -->
+      <div class="tab-content" id="tab-1">
+        <h2>📖 Doa Penenang Hati & Ayat Al-Quran</h2>
+
+        <div class="ayat-card">
+          <div class="ayat-text">
+            فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا
+          </div>
+          <div class="ayat-translation">
+            "Sesungguhnya bersama kesulitan itu ada kemudahan. Sesungguhnya
+            bersama kesulitan itu ada kemudahan." (QS. Al-Insyirah: 5-6)
+          </div>
+        </div>
+
+        <div class="doa-card">
+          <div class="doa-title">🤲 Doa Ketika Merasa Kesulitan</div>
+          <div class="doa-text">
+            "Hasbunallah wa ni'mal wakil, ni'mal mawla wa ni'man nasir"<br />
+            <span style="display: block; margin-top: 15px; font-size: 0.95em">
+              (Cukuplah bagi kami Allah dan Dia adalah sebaik-baik Penolong,
+              sebaik-baik Pelindung, dan sebaik-baik Penolong)
+            </span>
+          </div>
+        </div>
+
+        <div class="ayat-card">
+          <div class="ayat-text">
+            وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ
+          </div>
+          <div class="ayat-translation">
+            "Boleh jadi kamu membenci sesuatu, padahal ia amat baik bagimu."
+            (QS. Al-Baqarah: 216)
+          </div>
+        </div>
+
+        <div class="doa-card">
+          <div class="doa-title">🤲 Doa Kepasrahan</div>
+          <div class="doa-text">
+            "Ya Allah, aku serahkan kepadaMu semua kuatir dan kecemasanku.
+            Percayalah padaMu untuk mengarahkan hidupku menuju kebaikan. Berikan
+            aku kesabaran, kebijaksanaan, dan ketangguhan untuk menghadapi
+            setiap tantangan. Ampuni dosaku dan perbaiki keadaanku. Amin."
+          </div>
+        </div>
+
+        <div class="ayat-card">
+          <div class="ayat-text">
+            وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ
+          </div>
+          <div class="ayat-translation">
+            "Dan barang siapa yang bertawakal kepada Allah, maka Allah akan
+            mencukupkan kebutuhannya." (QS. At-Talaq: 3)
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="copyDoa()">
+          📋 Salin Doa Ini
+        </button>
+      </div>
+
+      <!-- Tab 3: Kepercayaan Diri -->
+      <div class="tab-content" id="tab-2">
+        <h2>💪 Afirmasi Kepercayaan Diri & Ketergantungan pada Allah</h2>
+
+        <div class="affirmation-big" id="randomAffirmation">
+          "Aku kuat karena Allah bersama aku. Aku mampu karena kepercayaan
+          padaku dan pada Allah." ✨
+        </div>
+
+        <button class="btn-primary" onclick="getRandomAffirmation()">
+          🌟 Affirmasi Baru
+        </button>
+
+        <div class="affirmation-list" id="affirmationList">
+          <div
+            class="affirmation-item"
+            onclick="
+              this.style.background =
+                'linear-gradient(135deg, #a8dadc 0%, #457b9d 100%)';
+              this.style.color = 'white';
+            "
+          >
+            ✅ Aku cukup kuat untuk menghadapi ini sendirian, dan Allah selalu
+            bersamaku
+          </div>
+          <div
+            class="affirmation-item"
+            onclick="
+              this.style.background =
+                'linear-gradient(135deg, #a8dadc 0%, #457b9d 100%)';
+              this.style.color = 'white';
+            "
+          >
+            ✅ Setiap langkah kecil yang aku ambil membawa aku lebih dekat pada
+            kesuksesan
+          </div>
+          <div
+            class="affirmation-item"
+            onclick="
+              this.style.background =
+                'linear-gradient(135deg, #a8dadc 0%, #457b9d 100%)';
+              this.style.color = 'white';
+            "
+          >
+            ✅ Aku tidak pernah sendirian karena Allah selalu melihat dan
+            menjaga aku
+          </div>
+          <div
+            class="affirmation-item"
+            onclick="
+              this.style.background =
+                'linear-gradient(135deg, #a8dadc 0%, #457b9d 100%)';
+              this.style.color = 'white';
+            "
+          >
+            ✅ Kesabaran dan kepercayaanku akan membuahkan hasil yang indah
+          </div>
+          <div
+            class="affirmation-item"
+            onclick="
+              this.style.background =
+                'linear-gradient(135deg, #a8dadc 0%, #457b9d 100%)';
+              this.style.color = 'white';
+            "
+          >
+            ✅ Aku mampu, aku kuat, dan aku layak melewati ini dengan selamat
+          </div>
+          <div
+            class="affirmation-item"
+            onclick="
+              this.style.background =
+                'linear-gradient(135deg, #a8dadc 0%, #457b9d 100%)';
+              this.style.color = 'white';
+            "
+          >
+            ✅ Allah tidak akan memberi aku cobaan melebihi kemampuanku untuk
+            mengatasinya
+          </div>
+          <div
+            class="affirmation-item"
+            onclick="
+              this.style.background =
+                'linear-gradient(135deg, #a8dadc 0%, #457b9d 100%)';
+              this.style.color = 'white';
+            "
+          >
+            ✅ Aku memilih untuk tumbuh, belajar, dan menjadi lebih baik dari
+            ini
+          </div>
+          <div
+            class="affirmation-item"
+            onclick="
+              this.style.background =
+                'linear-gradient(135deg, #a8dadc 0%, #457b9d 100%)';
+              this.style.color = 'white';
+            "
+          >
+            ✅ Kepercayaanku pada Allah dan pada diriku sendiri lebih kuat dari
+            rasa takut
+          </div>
+        </div>
+
+        <div class="quote-box">
+          "Sesungguhnya bersama kesulitan itu ada kemudahan, dan sesungguhnya
+          kamu lebih kuat dari yang kamu kira. Percayalah pada Allah dan pada
+          dirimu sendiri." 🌟
+        </div>
+      </div>
+
+      <!-- Tab 4: Meditasi -->
+      <div class="tab-content" id="tab-3">
+        <h2>🧘 Panduan Meditasi Penenang</h2>
+
+        <div class="meditation-section">
+          <div class="meditation-card">
+            <div class="meditation-title">🕐 Meditasi Cepat (5 Menit)</div>
+            <ul class="meditation-steps">
+              <li>Cari tempat yang tenang dan nyaman</li>
+              <li>Duduk dengan posisi yang santai namun tegak</li>
+              <li>Tutup mata dan fokus pada pernapasan</li>
+              <li>
+                Dengan setiap napas, ucapkan "Bismillah" (Atas nama Allah)
+              </li>
+              <li>Biarkan pikiran mengalir tanpa menahan</li>
+              <li>Setelah 5 menit, buka mata perlahan</li>
+            </ul>
+            <button class="btn-primary" onclick="startMeditationTimer(5)">
+              🧘 Mulai Meditasi 5 Menit
+            </button>
+          </div>
+
+          <div class="meditation-card">
+            <div class="meditation-title">🕐 Meditasi Mendalam (10 Menit)</div>
+            <ul class="meditation-steps">
+              <li>Lakukan persiapan yang sama seperti meditasi cepat</li>
+              <li>Fokus pada sensasi napasmu memasuki dan keluar tubuhmu</li>
+              <li>
+                Bayangkan cahaya putih memenuhi tubuhmu dengan setiap napas
+              </li>
+              <li>Lepaskan semua kekhawatiran dan serahkan kepada Allah</li>
+              <li>Mentalkan "Ya Allah, dampingi aku" berulang kali</li>
+              <li>Bersyukur atas segala yang kamu miliki</li>
+            </ul>
+            <button class="btn-primary" onclick="startMeditationTimer(10)">
+              🧘 Mulai Meditasi 10 Menit
+            </button>
+          </div>
+
+          <div
+            id="timerContainer"
+            style="display: none; text-align: center; margin-top: 40px"
+          >
+            <div class="timer-display" id="timerDisplay">10:00</div>
+            <p
+              style="color: #1a5f7a; font-size: 1.2em; margin-bottom: 20px"
+              id="timerMessage"
+            >
+              Meditasi dalam Berkah Allah...
+            </p>
+            <button class="btn-primary" onclick="stopMeditationTimer()">
+              Hentikan Meditasi
+            </button>
+          </div>
+        </div>
+
+        <div class="quote-box" style="margin-top: 30px">
+          "Ketika kamu merasakan ketenangan dalam meditasi, itulah Allah sedang
+          dekat denganmu, mendengarkan doa-doamu, dan menenangkan hatimu.
+          Nikmati momen ini dengan sepenuh hati." 🤍
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let breathingActive = false;
+      let breathingCycle = 0;
+      let meditationTimerInterval = null;
+      let meditationTimeLeft = 0;
+
+      const affirmations = [
+        "Aku kuat karena Allah bersama aku. Aku mampu karena kepercayaan padaku dan pada Allah. ✨",
+        "Setiap kesulitan yang aku hadapi adalah kesempatan untuk tumbuh dan semakin dekat dengan Allah. 🌱",
+        "Aku tidak sendirian. Allah, keluarga spiritual, dan kekuatanku sendiri mendampingiku setiap hari. 🤍",
+        "Aku memilih untuk percaya bahwa semua yang terjadi adalah untuk kebaikanku di masa depan. 🌟",
+        "Kesabaran dan kepercayaanku akan membuahkan hasil yang indah dan memuaskan. 🎯",
+        "Aku berharga, aku mampu, dan aku layak mendapatkan kebahagiaan meski kesulitan datang. 💎",
+        "Allah tidak akan memberi aku cobaan melebihi kemampuanku untuk mengatasinya. Aku percaya ini. 💪",
+        "Aku tumbuh lebih kuat dengan setiap tantangan. Aku adalah survivor dan warrior. ⚔️",
+      ];
+
+      function switchTab(index) {
+        stopBreathing();
+        stopMeditationTimer();
+
+        document.querySelectorAll(".tab-content").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+
+        document.getElementById(`tab-${index}`).classList.add("active");
+        event.target.classList.add("active");
+      }
+
+      function startBreathing() {
+        if (breathingActive) return;
+
+        breathingActive = true;
+        breathingCycle = 0;
+        performBreathingCycle();
+      }
+
+      function performBreathingCycle() {
+        if (!breathingActive) return;
+
+        breathingCycle++;
+
+        if (breathingCycle > 5) {
+          breathingActive = false;
+          document.getElementById("breathingText").textContent =
+            "✅ Selesai! Rasakan ketenangan yang telah datang.";
+          return;
+        }
+
+        // Tarik napas
+        document.getElementById("breathingText").textContent =
+          "Tarik napas dalam... (" + breathingCycle + "/5)";
+
+        setTimeout(() => {
+          document.getElementById("breathingText").textContent =
+            "Tahan napas...";
+
+          setTimeout(() => {
+            document.getElementById("breathingText").textContent =
+              "Hembuskan napas perlahan...";
+
+            setTimeout(() => {
+              performBreathingCycle();
+            }, 4000);
+          }, 4000);
+        }, 4000);
+      }
+
+      function stopBreathing() {
+        breathingActive = false;
+        document.getElementById("breathingText").textContent =
+          "Siap untuk memulai?";
+      }
+
+      function copyDoa() {
+        const doa = "Hasbunallah wa ni'mal wakil, ni'mal mawla wa ni'man nasir";
+        navigator.clipboard.writeText(doa);
+        alert("✅ Doa telah disalin ke clipboard!");
+      }
+
+      function getRandomAffirmation() {
+        const randomIndex = Math.floor(Math.random() * affirmations.length);
+        const affirmation = affirmations[randomIndex];
+        const element = document.getElementById("randomAffirmation");
+        element.style.animation = "none";
+        setTimeout(() => {
+          element.textContent = affirmation;
+          element.style.animation = "pulse 3s infinite";
+        }, 10);
+      }
+
+      function startMeditationTimer(minutes) {
+        meditationTimeLeft = minutes * 60;
+        document.getElementById("timerContainer").style.display = "block";
+        updateTimerDisplay();
+
+        meditationTimerInterval = setInterval(() => {
+          meditationTimeLeft--;
+          updateTimerDisplay();
+
+          if (meditationTimeLeft <= 0) {
+            stopMeditationTimer();
+            document.getElementById("timerMessage").textContent =
+              "✅ Meditasi selesai. Semoga hatimu semakin tenang.";
+          }
+        }, 1000);
+      }
+
+      function updateTimerDisplay() {
+        const minutes = Math.floor(meditationTimeLeft / 60);
+        const seconds = meditationTimeLeft % 60;
+        const display =
+          minutes.toString().padStart(2, "0") +
+          ":" +
+          seconds.toString().padStart(2, "0");
+        document.getElementById("timerDisplay").textContent = display;
+      }
+
+      function stopMeditationTimer() {
+        if (meditationTimerInterval) {
+          clearInterval(meditationTimerInterval);
+          meditationTimerInterval = null;
+        }
+        document.getElementById("timerContainer").style.display = "none";
+      }
+
+      // Pastikan timer dihentikan saat switch tab
+      document.addEventListener("DOMContentLoaded", () => {
+        // Initialize
+      });
+    </script>
+  </body>
+</html>
